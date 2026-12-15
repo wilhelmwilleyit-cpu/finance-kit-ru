@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-kit-ru"
+version = "0.1.0"
+authors = [
+  { name="Твоё Имя", email="your.email@example.com" },
+]
+description = "Python библиотека для финансовых расчётов в РФ/СНГ"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/finance-kit-ru"
+"Bug Tracker" = "https://github.com/yourusername/finance-kit-ru/issues"
