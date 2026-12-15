@@ -1,8 +1,14 @@
 # 🧮 finance-kit-ru
 
+
+
+
+
 **Python-библиотека для финансовых расчётов и автоматизации бухгалтерии в РФ/СНГ**
 
 <div align="center">
+
+[![PyPI version](https://badge.fury.io/py/finance-kit-ru.svg)](https://pypi.org/project/finance-kit-ru/)
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
