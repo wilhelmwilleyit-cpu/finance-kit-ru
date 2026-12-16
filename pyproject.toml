@@ -27,3 +27,7 @@ classifiers = [
 
 [tool.setuptools.package-data]
 "finance_kit_ru.documents.fonts" = ["*.ttf"]
+
+[tool.setuptools.packages.find]
+include = ["finance_kit_ru*"]
+exclude = ["config*", "tests*", "examples*"]
