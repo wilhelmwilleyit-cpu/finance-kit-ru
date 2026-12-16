@@ -3,7 +3,7 @@ finance-kit-ru — Python библиотека для финансовых ра�
 Версия 0.6.0: PatentCalculator, Excel, Contracts, СНГ, ФНС API
 """
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 __author__ = "wilhelmwilleyit-cpu"
 
 from .tax.calculator import TaxCalculator

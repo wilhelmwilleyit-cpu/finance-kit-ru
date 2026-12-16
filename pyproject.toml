@@ -5,16 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 readme = "README.md"
 name = "finance-kit-ru"
-version = "0.6.1"
+version = "0.6.2"
 authors = [
   { name="Виктор", email="wilhelmwilleyit@gmail.com" },
 ]
 description = "Python библиотека для финансовых расчётов в РФ/СНГ"
-readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
     "reportlab>=4.0.0",
-    "openpyxl>=3.1.0",  # <--- ДОБАВЬ ЭТУ СТРОКУ
+    "openpyxl>=3.1.0",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -32,3 +31,5 @@ classifiers = [
 [tool.setuptools.packages.find]
 include = ["finance_kit_ru*"]
 exclude = ["config*", "tests*", "examples*"]
+[tool.setuptools]
+include-package-data = true
