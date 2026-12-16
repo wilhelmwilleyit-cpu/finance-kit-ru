@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finance-kit-ru"
-version = "0.4.3"
+version = "0.6.0"
 authors = [
   { name="Виктор", email="wilhelmwilleyit@gmail.com" },
 ]
@@ -12,7 +12,8 @@ description = "Python библиотека для финансовых расч�
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "reportlab>=4.0.0",  # <--- ДОБАВЬ ЭТУ СТРОКУ
+    "reportlab>=4.0.0",
+    "openpyxl>=3.1.0",  # <--- ДОБАВЬ ЭТУ СТРОКУ
 ]
 classifiers = [
     "Programming Language :: Python :: 3",

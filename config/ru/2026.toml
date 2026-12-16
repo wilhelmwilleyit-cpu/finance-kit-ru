@@ -10,6 +10,7 @@ dividend_rate = "0.13"
 pfr_rate = "0.22"
 foms_rate = "0.051"
 fss_rate = "0.029"
+fixed_contributions = "50800.00"
 
 [tax_regimes]
 usn_6_rate = "0.06"
@@ -17,7 +18,13 @@ usn_15_rate = "0.15"
 npd_self_rate = "0.04"
 npd_business_rate = "0.06"
 
+[patent]
+base_rate = "0.06"
+it_rate_moscow = "0.01"
+employee_contribution_rate = "0.01"
+max_deduction_no_employees = "1.00"
+max_deduction_with_employees = "0.50"
+
 [deadlines]
-# Дедлайны в днях месяца (упрощенно)
 usn_quarter_deadline = 28
-ndfl_transfer_days = 1 
+ndfl_transfer_days = 1
