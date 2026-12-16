@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -18,34 +19,35 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-*.manifest
-*.spec
-pip-log.txt
-pip-delete-this-directory.txt
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-hypothesis/
-.pytest_cache/
-*.mo
-*.pot
-docs/_build/
-target/
-.ipynb_checkpoints
-.env
-.venv
-env/
+
+# Виртуальное окружение
+.venv/
 venv/
 ENV/
-.idea/
+env/
+
+# IDE
 .vscode/
+.idea/
 *.swp
 *.swo
 *~
-test_invoice.pdf
-invoice_*.pdf
+.DS_Store
+
+# Тестовые файлы
+*.pdf
+*.xlsx
+*.xls
+*.doc
+*.docx
+
+# Логи
+*.log
+
+# Переменные окружения
+.env
+.env.local
+
+# Временные файлы
+*.tmp
+*.temp
