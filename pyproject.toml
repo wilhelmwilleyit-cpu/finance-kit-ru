@@ -3,8 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
+readme = "README.md"
 name = "finance-kit-ru"
-version = "0.6.0"
+version = "0.6.1"
 authors = [
   { name="Виктор", email="wilhelmwilleyit@gmail.com" },
 ]
