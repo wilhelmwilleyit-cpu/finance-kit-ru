@@ -6,17 +6,15 @@
 
 **Python-библиотека для финансовых расчётов и автоматизации бухгалтерии в РФ/СНГ**
 
-<div align="center">
 
 [![PyPI version](https://badge.fury.io/py/finance-kit-ru.svg)](https://pypi.org/project/finance-kit-ru/)
 
 [![Downloads](https://static.pepy.tech/badge/finance-kit-ru)](https://pepy.tech/project/finance-kit-ru)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/yourusername/finance-kit-ru)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/yourusername/finance-kit-ru)
+[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/wilhelmwilleyit-cpu/finance-kit-ru)
+[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/wilhelmwilleyit-cpu/finance-kit-ru)
 
-</div>
 
 ---
 
@@ -60,7 +58,7 @@ pip install finance-kit-ru
 
 ### Для разработки
 ```bash
-git clone https://github.com/yourusername/finance-kit-ru.git
+git clone https://github.com/wilhelmwilleyit-cpu/finance-kit-ru.git
 cd finance-kit-ru
 python3 -m venv .venv
 source .venv/bin/activate
@@ -547,7 +545,7 @@ Pull request'ы приветствуются! Для крупных измене
 
 ## 📄 Лицензия
 
-Проект распространяется под лицензией **MIT**. Подробнее в файле [LICENSE](LICENSE).
+Проект распространяется под лицензией **MIT**. Подробнее в файле [LICENSE](https://github.com/wilhelmwilleyit-cpu/finance-kit-ru/blob/main/LICENSE).
 
 ---
 
@@ -561,12 +559,10 @@ Pull request'ы приветствуются! Для крупных измене
 
 Создано с ❤️ для разработчиков и предпринимателей.
 
-**Нашли баг? Есть идея?** [Откройте issue](https://github.com/yourusername/finance-kit-ru/issues) — буду рад обратной связи!
+**Нашли баг? Есть идея?** [Откройте issue](https://github.com/wilhelmwilleyit-cpu/finance-kit-ru/issues) — буду рад обратной связи!
 
 ---
 
-<div align="center">
 
 **⭐ Если проект оказался полезен — поставьте звёздочку на GitHub!**
 
-</div> -->
