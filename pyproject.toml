@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finance-kit-ru"
-version = "0.4.1"
+version = "0.4.3"
 authors = [
   { name="Виктор", email="wilhelmwilleyit@gmail.com" },
 ]
@@ -23,3 +23,6 @@ classifiers = [
 [project.urls]
 "Homepage" = "https://github.com/wilhelmwilleyit-cpu/finance-kit-ru"
 "Bug Tracker" = "https://github.com/wilhelmwilleyit-cpu/finance-kit-ru/issues"
+
+[tool.setuptools.package-data]
+"finance_kit_ru.documents.fonts" = ["*.ttf"]

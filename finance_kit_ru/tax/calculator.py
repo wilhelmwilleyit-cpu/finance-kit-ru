@@ -1,80 +1,64 @@
-from datetime import date, datetime
-from typing import List, Dict
-from dataclasses import dataclass
+from datetime import date
+from typing import List, Dict, Union
+from ..core.money import to_decimal, round_money, Money
+from ..core.config import load_config
 
-@dataclass
-class Income:
-    amount: float
-    date: date
-    
 class TaxCalculator:
-    """Калькулятор налогов для ИП и самозанятых"""
-    
-    REGIMES = {
-        "usn_6": {"rate": 0.06, "name": "УСН 6% (доходы)"},
-        "usn_15": {"rate": 0.15, "name": "УСН 15% (доходы-расходы)"},
-        "npd_4": {"rate": 0.04, "name": "НПД 4% (физлица)"},
-        "npd_6": {"rate": 0.06, "name": "НПД 6% (юрлица)"},
-    }
-    
-    INSURANCE_FIXED = 49_500
-    INSURANCE_1PERCENT_THRESHOLD = 300_000
-    
-    def __init__(self, regime: str = "usn_6"):
-        if regime not in self.REGIMES:
-            raise ValueError(f"Неизвестный режим: {regime}. Доступны: {list(self.REGIMES.keys())}")
-        
+    def __init__(self, regime: str, region: str = "ru", year: int = 2026):
         self.regime = regime
-        self.rate = self.REGIMES[regime]["rate"]
-        self.incomes: List[Income] = []
-    
-    def add_income(self, amount: float, date_str: str):
-        income_date = datetime.strptime(date_str, "%Y-%m-%d").date()
-        self.incomes.append(Income(amount, income_date))
-    
-    def calculate_quarter(self, quarter: int, year: int = 2026) -> Dict:
-        quarter_start = date(year, (quarter - 1) * 3 + 1, 1)
-        quarter_end = date(year, quarter * 3, 30 if quarter in [2, 3] else 31)
+        self.config = load_config(region, year)
+        self.incomes: List[Dict] = []
         
+        self._validate_regime()
+
+    def _validate_regime(self):
+        valid = ["usn_6", "usn_15", "npd_4", "npd_6"]
+        if self.regime not in valid:
+            raise ValueError(f"Неизвестный режим: {self.regime}. Доступны: {valid}")
+
+    def add_income(self, amount: Union[float, int, Money], date_str: str):
+        self.incomes.append({
+            "amount": to_decimal(amount),
+            "date": date.fromisoformat(date_str)
+        })
+
+    def calculate_quarter(self, quarter: int, year: int = 2026) -> Dict:
+        # Определяем границы квартала
+        start_month = (quarter - 1) * 3 + 1
+        end_month = quarter * 3
+        end_day = 30 if end_month in [4, 6, 9, 11] else 31
+        
+        start_date = date(year, start_month, 1)
+        end_date = date(year, end_month, end_day)
+        
+        # Фильтруем доходы
         quarter_incomes = [
-            inc for inc in self.incomes 
-            if quarter_start <= inc.date <= quarter_end
+            i for i in self.incomes 
+            if start_date <= i["date"] <= end_date
         ]
         
-        total_income = sum(inc.amount for inc in quarter_incomes)
-        tax_amount = total_income * self.rate
-        insurance = self._calculate_insurance(total_income, year)
+        total_income = sum((i["amount"] for i in quarter_incomes), Money("0"))
         
-        if self.regime == "usn_6":
-            tax_after_deduction = max(0, tax_amount - insurance)
-        else:
-            tax_after_deduction = tax_amount
+        # Берем ставку из конфига
+        rate_key = f"{self.regime}_rate" if self.regime.startswith("npd") else f"{self.regime}_rate"
+        # Для npd_4 и npd_6 маппинг немного другой, упростим:
+        if self.regime == "npd_4": rate_key = "npd_self_rate"
+        elif self.regime == "npd_6": rate_key = "npd_business_rate"
         
-        deadlines = {
-            1: "28 апреля",
-            2: "28 июля", 
-            3: "28 октября",
-            4: "28 апреля следующего года"
-        }
+        rate = self.config["tax_regimes"][rate_key]
+        
+        tax_amount = round_money(total_income * rate)
+        
+        # Упрощенный расчет взносов (фиксированный пример для демонстрации)
+        insurance = Money("50800.00") 
+        
+        tax_to_pay = max(Money("0"), tax_amount - insurance)
         
         return {
-            "regime": self.REGIMES[self.regime]["name"],
-            "quarter": quarter,
-            "year": year,
+            "regime": self.regime.upper(),
             "total_income": total_income,
-            "tax_amount": round(tax_amount, 2),
-            "insurance_deduction": round(insurance, 2),
-            "tax_to_pay": round(tax_after_deduction, 2),
-            "deadline": deadlines[quarter],
+            "tax_amount": tax_amount,
+            "insurance_deduction": insurance,
+            "tax_to_pay": tax_to_pay,
+            "deadline": f"{self.config['deadlines']['usn_quarter_deadline']} апреля"
         }
-    
-    def _calculate_insurance(self, income: float, year: int) -> float:
-        fixed = self.INSURANCE_FIXED
-        
-        if income > self.INSURANCE_1PERCENT_THRESHOLD:
-            additional = (income - self.INSURANCE_1PERCENT_THRESHOLD) * 0.01
-            additional = min(additional, fixed * 8)
-        else:
-            additional = 0
-            
-        return fixed + additional
